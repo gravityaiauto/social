@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hershey's APAC — Social Trend Intelligence Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0B0E13;--card:#111820;--border:#1E2A3A;--gold:#D4A843;--caramel:#C17817;--cream:#F5ECD7;--accent:#00D4AA;--pink:#FF4081;--blue:#4FC3F7;--purple:#BB86FC;--red:#FF5252;--green:#69F0AE;--orange:#FFB74D;--text:#E8EDF5;--muted:#6B7B95;--dim:#3D4F6A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.header{background:linear-gradient(135deg,#0D1117,#1A1E2E 50%,#0D1117);padding:44px 32px 36px;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.header-orb{position:absolute;border-radius:50%}
+.header-orb1{top:-100px;right:-100px;width:300px;height:300px;background:radial-gradient(circle,rgba(212,168,67,.06),transparent 70%)}
+.header-orb2{bottom:-50px;left:20%;width:200px;height:200px;background:radial-gradient(circle,rgba(0,212,170,.04),transparent 70%)}
+.header-inner{max-width:940px;margin:0 auto;position:relative;z-index:1}
+.brand-row{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.brand-icon{font-size:38px}
+.brand-name{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.brand-highlight{color:var(--gold)}
+.subtitle{font-size:16px;color:var(--accent);font-weight:600;margin-top:2px}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.meta-date{font-size:11px;color:var(--dim);margin-left:8px}
+.nav{max-width:940px;margin:-1px auto 0;padding:0 32px;display:flex;gap:3px;overflow-x:auto;position:relative;z-index:2}
+.nav-btn{font-family:'DM Sans',sans-serif;font-size:12px;padding:11px 16px;border:none;border-radius:10px 10px 0 0;cursor:pointer;transition:all .2s;white-space:nowrap;letter-spacing:.2px;border-bottom:2px solid transparent}
+.nav-btn.active{font-weight:700;background:var(--card);color:var(--text);border-bottom-color:var(--gold)}
+.nav-btn:not(.active){font-weight:500;background:transparent;color:var(--muted)}
+.content{max-width:940px;margin:0 auto;padding:24px 32px 64px}
+.tab{display:none}.tab.active{display:block}
+.stat-grid{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.stat-card{background:var(--card);border-radius:14px;padding:20px 18px;border:1px solid var(--border);flex:1;min-width:150px;position:relative;overflow:hidden}
+.stat-bar{position:absolute;top:0;left:0;right:0;height:3px}
+.stat-icon{font-size:22px;margin-bottom:6px}
+.stat-label{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.stat-value{font-size:30px;font-weight:800;font-family:'Space Grotesk',sans-serif;margin-top:4px;letter-spacing:-1px}
+.stat-sub{font-size:11px;color:var(--dim);margin-top:2px}
+.section{margin-top:48px}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:18px;letter-spacing:-.5px}
+.insight-card{background:var(--card);border-radius:14px;padding:22px;margin-bottom:12px;border:1px solid var(--border);position:relative;overflow:hidden}
+.insight-stripe{position:absolute;top:0;left:0;bottom:0;width:3px}
+.insight-inner{padding-left:14px}
+.insight-num{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:800;opacity:.25}
+.insight-title{font-weight:700;font-size:15px}
+.insight-body{font-size:13px;color:var(--muted);line-height:1.65;margin-top:6px}
+.market-card{background:var(--card);border-radius:14px;padding:20px;margin-bottom:12px;border:1px solid var(--border);position:relative;overflow:hidden}
+.market-stripe{position:absolute;top:0;left:0;bottom:0;width:3px}
+.market-inner{padding-left:14px}
+.market-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.market-name{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:800}
+.market-meta{font-size:12px;color:var(--muted)}
+.market-meta strong{color:var(--text);font-weight:700}
+.market-products{font-size:12px;color:var(--muted);margin-bottom:8px}
+.market-products strong{color:var(--text)}
+.market-opp{font-size:13px;color:var(--accent);font-weight:600;padding:8px 12px;background:rgba(0,212,170,.04);border-radius:8px;border:1px solid rgba(0,212,170,.08)}
+.strategy-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.strategy-grid{grid-template-columns:1fr}}
+.strat-card{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--border)}
+.strat-icon{font-size:22px;margin-bottom:6px}
+.strat-title{font-weight:700;font-size:14px;margin-bottom:4px}
+.strat-markets{font-size:11px;color:var(--gold);font-weight:600;margin-bottom:8px}
+.strat-body{font-size:12px;color:var(--muted);line-height:1.6}
+.wave-hero{border-radius:16px;padding:24px;margin-bottom:24px;border:1px solid rgba(212,168,67,.2)}
+.wave-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:800;color:var(--gold);margin-bottom:6px}
+.wave-body{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+.wave-body strong{color:var(--text)}
+.table-wrap{border-radius:14px;overflow:hidden;border:1px solid var(--border)}
+.table-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.table-row:last-child{border-bottom:none}
+.table-row:nth-child(odd){background:var(--card)}
+.rank-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;color:#000}
+.row-info{flex:1;min-width:0}
+.row-title{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-sub{font-size:11px;color:var(--muted)}
+.row-stat{text-align:right;min-width:65px}
+.row-stat-val{font-weight:800;font-size:14px}
+.row-stat-label{font-size:10px;color:var(--dim)}
+.trend-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.trend-row:last-child{border-bottom:none}
+.trend-info{flex:1;min-width:0}
+.trend-name{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.trend-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.trend-meter{width:120px;flex-shrink:0}
+.trend-bar{height:6px;border-radius:3px;background:var(--border)}
+.trend-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.trend-pct{font-size:10px;color:var(--muted);text-align:right;margin-top:2px}
+.compete-card{background:var(--card);border-radius:14px;padding:20px;margin-bottom:12px;border:1px solid var(--border);position:relative;overflow:hidden}
+.compete-stripe{position:absolute;top:0;left:0;bottom:0;width:3px}
+.compete-inner{padding-left:14px}
+.compete-name{font-weight:800;font-size:16px;margin-bottom:8px}
+.compete-body{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.compete-impact{font-size:12px;font-weight:600}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.compare-grid{grid-template-columns:1fr}}
+.compare-card{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--border)}
+.compare-brand{font-weight:800;font-size:15px;margin-bottom:4px}
+.compare-focus{font-size:11px;color:var(--muted);margin-bottom:10px}
+.compare-pro{font-size:11px;margin-bottom:4px}
+.compare-con{font-size:11px}
+.compare-top{margin-top:10px;font-size:12px;font-weight:600}
+.hashtag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hashtag-card{background:var(--card);border-radius:12px;padding:14px;border:1px solid var(--border)}
+.hashtag-tag{font-weight:700;font-size:13px;color:var(--accent)}
+.hashtag-posts{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:800;margin-top:2px}
+.hook-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.hook-grid{grid-template-columns:1fr}}
+.hook-card{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--border)}
+.hook-num{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:800;color:rgba(212,168,67,.2)}
+.hook-chars{font-size:10px;color:var(--dim)}
+.hook-text{font-size:14px;font-weight:600;line-height:1.5;margin:8px 0}
+.action-card{background:var(--card);border-radius:14px;padding:20px;margin-bottom:12px;border:1px solid var(--border);position:relative;overflow:hidden}
+.action-stripe{position:absolute;top:0;left:0;bottom:0;width:3px}
+.action-inner{padding-left:14px}
+.action-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.action-week{font-weight:700;font-size:12px;padding:3px 10px;border-radius:6px}
+.action-title{font-weight:700;font-size:15px}
+.action-body{font-size:13px;color:var(--muted);line-height:1.65}
+.footer-note{margin-top:40px;padding:20px 24px;border-radius:12px;text-align:center;font-size:13px;color:var(--muted);border:1px solid rgba(212,168,67,.12);background:rgba(212,168,67,.04)}
+.footer-note strong{color:var(--text)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-orb header-orb1"></div>
+  <div class="header-orb header-orb2"></div>
+  <div class="header-inner">
+    <div class="brand-row">
+      <span class="brand-icon">🍫</span>
+      <div>
+        <div class="brand-name">Hershey's <span class="brand-highlight">APAC</span></div>
+        <div class="subtitle">Social Trend Intelligence Report</div>
+      </div>
+    </div>
+    <div class="meta-row">
+      <span class="badge" style="background:rgba(0,212,170,.15);color:var(--accent)">Live Data</span>
+      <span class="badge" style="background:rgba(79,195,247,.15);color:var(--blue)">TikTok</span>
+      <span class="badge" style="background:rgba(255,64,129,.15);color:var(--pink)">Instagram</span>
+      <span class="badge" style="background:rgba(212,168,67,.15);color:var(--gold)">APAC + India</span>
+      <span class="meta-date">Collected March 8, 2026 via AI Studio Insights · Period: Last 3 months (Dec 2025 – Mar 2026) · 60+ datapoints</span>
+    </div>
+  </div>
+</div>
+
+<div class="nav" id="nav"></div>
+
+<div class="content">
+  <!-- EXECUTIVE -->
+  <div class="tab active" id="tab-executive"></div>
+  <!-- APAC -->
+  <div class="tab" id="tab-apac"></div>
+  <!-- WAVES -->
+  <div class="tab" id="tab-waves"></div>
+  <!-- COMPETE -->
+  <div class="tab" id="tab-compete"></div>
+  <!-- PLAYBOOK -->
+  <div class="tab" id="tab-playbook"></div>
+</div>
+
+<script>
+const C={bg:'#0B0E13',card:'#111820',border:'#1E2A3A',gold:'#D4A843',caramel:'#C17817',accent:'#00D4AA',pink:'#FF4081',blue:'#4FC3F7',purple:'#BB86FC',red:'#FF5252',green:'#69F0AE',orange:'#FFB74D',text:'#E8EDF5',muted:'#6B7B95',dim:'#3D4F6A'};
+const fmt=n=>{if(n>=1e9)return(n/1e9).toFixed(1)+'B';if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return n?.toString()??'—'};
+
+const tabs=[
+  {id:'executive',label:'Executive Summary',icon:'📊'},
+  {id:'apac',label:'APAC Market Map',icon:'🌏'},
+  {id:'waves',label:'Waves to Ride',icon:'🌊'},
+  {id:'compete',label:'Competitor Intel',icon:'🎯'},
+  {id:'playbook',label:'Playbook',icon:'📋'},
+];
+
+const apacData=[
+  {market:'Japan',products:'Hazelnut bars, Cookies & Cream drinks, Chocolate cakes',topViews:231400,topCreator:'@ntheresheeats',sentiment:'Premium/Exotic',opportunity:'Japan-exclusive flavors generate discovery content — partner with Donki/convenience store creators',color:C.red},
+  {market:'Singapore',products:'UHT Milk (Original, C&C, Protein), Retail at FairPrice',topViews:23700,topCreator:'@dub.eats.everything',sentiment:'Accessible/Daily',opportunity:'Protein milk positioning for wellness-conscious market — post-workout content angle',color:C.green},
+  {market:'Taiwan',products:'Costco Kisses bulk packs, Choco Bites',topViews:59300,topCreator:'@chenzhencostcopasabuy',sentiment:'Value/Gifting',opportunity:'Pasabuy culture = organic word-of-mouth distribution — lean into bulk gifting content',color:C.blue},
+  {market:'Malaysia',products:'6 chocolate bar flavors, standard range',topViews:165600,topCreator:'@rogerkakimakan',sentiment:'Curious/Comparing',opportunity:'Food reviewer mukbang + flavor ranking = high engagement — sponsor taste-test series',color:C.orange},
+  {market:'Korea',products:'Hot chocolate, marshmallow variants',topViews:1675,topCreator:'@gelondog',sentiment:'Cozy/Seasonal',opportunity:'Convenience store ASMR content + seasonal winter positioning',color:C.purple},
+  {market:'India',products:'Standard bars, Chocolate World tourism',topViews:1600000,topCreator:'@usajalandhar',sentiment:'Aspirational',opportunity:'Desi creator partnerships + Cadbury comparison content — massive untapped audience',color:C.pink},
+  {market:'Philippines',products:'Japan-exclusive imports via pasabuy',topViews:656,topCreator:'@japanpasabuybyjann',sentiment:'Exclusive/Import',opportunity:'Limited-access creates desirability and FOMO — support import creator network',color:C.caramel},
+];
+
+const dubaiWave=[
+  {content:'Homemade Dubai Chocolate Recipe',creator:'@turkuazkitchen',views:104600000,type:'Recipe'},
+  {content:'Billie Eilish Vegan Dubai Choc',creator:'@billieeilish',views:110500000,type:'Celebrity'},
+  {content:'Chocolate-Covered Strawberries',creator:'Anonymous',views:142600000,type:'Satisfying'},
+  {content:'ASMR Eating Every Dubai Bar',creator:'@baderalsafar',views:51100000,type:'Mukbang'},
+  {content:'Chocolate Sculpture Art',creator:'@sweetpop_2',views:28400000,type:'Art'},
+  {content:"Hershey's Dubai-Inspired Bar",creator:'@hersheys',views:3200000,type:'Official'},
+];
+
+const dessertTrends=[
+  {name:'Dubai Chocolate',velocity:95,phase:'Peak',desc:'Pistachio kunafa filling has become the defining chocolate trend globally. Still generating massive views in APAC.'},
+  {name:'Chocolate ASMR/Mukbang',velocity:82,phase:'Sustained',desc:'ASMR eating content remains dominant — especially for visually rich chocolate products across SEA.'},
+  {name:'No-Bake Desserts',velocity:78,phase:'Rising',desc:'Easy recipe content with Biscoff, Oreo, and cheesecake combos — high save rates, replicable by Hershey\'s.'},
+  {name:'Vegan/Plant Chocolate',velocity:70,phase:'Rising',desc:'Billie Eilish\'s 110M-view vegan chocolate tutorial mainstreamed plant-based indulgence.'},
+  {name:'Fruit-Shaped Patisserie',velocity:65,phase:'Emerging',desc:'Artisan fruit-shaped mousse desserts with ASMR crunch gaining traction in premium markets.'},
+  {name:'Chocolate Sculptures',velocity:60,phase:'Emerging',desc:'Hyper-realistic chocolate art driving share-heavy content (531K shares on top post).'},
+  {name:'Ramadan Chocolate',velocity:88,phase:'Seasonal',desc:'Arabic chocolate content surging — 2.7M views on recent food content. Key for MY, ID, SG Muslim audiences.'},
+  {name:"S'mores/Cookie Hybrids",velocity:72,phase:'Sustained',desc:'Stuffed cookies, s\'mores brownies — recipe content with 5M+ views.'},
+];
+
+const competitorPatterns=[
+  {name:'Authority Reframe',brand:'Cadbury UK',example:'Athletes in unexpected challenges — not eating chocolate, but revealing personality. Reframes brand from product to cultural participant.',impact:'12.8K views per post avg',color:C.blue},
+  {name:'Scarcity Theatre',brand:'Ghirardelli',example:'"The Chocolocket is officially SOLD OUT" + giveaway mechanics. Creates FOMO + tribal belonging simultaneously.',impact:'28.5K views, high FOMO engagement',color:C.pink},
+  {name:'Utility Trojan Horse',brand:'Cadbury UK',example:'Full cookie recipes with product as hero ingredient — gets saved & shared because it solves "what should I bake?"',impact:'7.9K views, 3x save rate vs. brand posts',color:C.green},
+];
+
+const hookIdeas=[
+  {hook:"This is what Hershey's tastes like in 7 different countries — and #4 will shock you",pattern:'APAC Discovery + Curiosity Gap',chars:87},
+  {hook:"We made Dubai Chocolate with Hershey's Kisses... and it actually worked",pattern:'Wave-Riding + Utility',chars:71},
+  {hook:"POV: You just found Hershey's Japan-exclusive flavors at your local Asian mart",pattern:'APAC Exclusivity + POV Format',chars:78},
+  {hook:"3 Hershey's desserts going viral in Asia right now that you haven't tried yet",pattern:'Utility + Regional FOMO',chars:74},
+  {hook:"This Malaysian food reviewer tried every Hershey's flavor — his ranking surprised everyone",pattern:'Social Proof + Regional Creator',chars:89},
+  {hook:"The protein chocolate drink taking over Singapore — and it's not what you think",pattern:'Product Discovery + Market Intel',chars:75},
+];
+
+function badge(text,color){return `<span class="badge" style="background:${color}20;color:${color}">${text}</span>`}
+
+// NAV
+document.getElementById('nav').innerHTML=tabs.map(t=>`<button class="nav-btn${t.id==='executive'?' active':''}" onclick="switchTab('${t.id}')">${t.icon} ${t.label}</button>`).join('');
+
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>{if(b.textContent.includes(tabs.find(t=>t.id===id).label))b.classList.add('active')});
+}
+
+// EXECUTIVE
+document.getElementById('tab-executive').innerHTML=`
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-bar" style="background:linear-gradient(90deg,${C.accent},transparent)"></div><div class="stat-icon">🌏</div><div class="stat-label">APAC Content Reach</div><div class="stat-value">2.08M</div><div class="stat-sub">Top creators across 7 markets (last 3 months)</div></div>
+  <div class="stat-card"><div class="stat-bar" style="background:linear-gradient(90deg,${C.gold},transparent)"></div><div class="stat-icon">🌊</div><div class="stat-label">Dubai Wave Total</div><div class="stat-value">525M+</div><div class="stat-sub">Rideable trend opportunity</div></div>
+  <div class="stat-card"><div class="stat-bar" style="background:linear-gradient(90deg,${C.blue},transparent)"></div><div class="stat-icon">📍</div><div class="stat-label">Markets Mapped</div><div class="stat-value">7</div><div class="stat-sub">JP · SG · TW · MY · KR · IN · PH</div></div>
+  <div class="stat-card"><div class="stat-bar" style="background:linear-gradient(90deg,${C.pink},transparent)"></div><div class="stat-icon">📸</div><div class="stat-label">IG #hersheys</div><div class="stat-value">1.08M</div><div class="stat-sub">Posts worldwide</div></div>
+</div>
+<div class="section"><h2 class="section-title"><span>🔥</span> The 3 Biggest Things Your Client Needs to Know</h2>
+${[
+  {num:'01',title:"Dubai Chocolate is the Biggest Wave in Food History — and Hershey's is Already Riding It",body:"With 525M+ combined views across Dubai chocolate content, this trend dwarfs anything else in the chocolate space. Billie Eilish's vegan recipe alone hit 110M views. Hershey's own Dubai-inspired bar got 3.2M views. The wave is far from over — homemade recipes, ASMR eating, and regional adaptations keep fueling it. APAC is particularly ripe because Dubai chocolate hasn't fully penetrated India, SEA, or Japan yet.",color:C.gold},
+  {num:'02',title:"APAC is a Patchwork of Micro-Opportunities — Not One Market",body:"Japan treats Hershey's as a premium import. Singapore positions it as a daily protein drink. Taiwan's Costco culture drives bulk gifting. Malaysia's mukbang creators rank flavors. India sees it as aspirational American indulgence. Each market needs a different content strategy — the same global template won't work.",color:C.accent},
+  {num:'03',title:"Competitors Are Winning with Utility, Not Inspiration",body:"From Cadbury's cookie recipes (7.9K views, 3x save rate) to the no-bake cheesecake trend (978K views), the content that gets saved and shared solves a problem. Hershey's APAC content needs to shift from 'feel good' moments to 'here's what you can DO with this product' — recipes, watch party ideas, and regional fusion desserts.",color:C.blue},
+].map(i=>`<div class="insight-card"><div class="insight-stripe" style="background:${i.color}"></div><div class="insight-inner"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span class="insight-num" style="color:${i.color}">${i.num}</span><span class="insight-title">${i.title}</span></div><div class="insight-body">${i.body}</div></div></div>`).join('')}
+</div>
+`;
+
+// APAC
+document.getElementById('tab-apac').innerHTML=`
+<div class="section" style="margin-top:0"><h2 class="section-title"><span>🗺️</span> Market-by-Market Intelligence (Last 3 Months)</h2>
+${apacData.map(m=>`<div class="market-card"><div class="market-stripe" style="background:${m.color}"></div><div class="market-inner">
+<div class="market-header"><div style="display:flex;align-items:center;gap:10px"><span class="market-name" style="color:${m.color}">${m.market}</span>${badge(m.sentiment,m.color)}</div>
+<div class="market-meta">Top views: <strong>${fmt(m.topViews)}</strong> · ${m.topCreator}</div></div>
+<div class="market-products"><strong>Products:</strong> ${m.products}</div>
+<div class="market-opp">💡 ${m.opportunity}</div>
+</div></div>`).join('')}
+</div>
+<div class="section"><h2 class="section-title"><span>🔑</span> APAC Strategy Matrix</h2>
+<div class="strategy-grid">
+${[
+  {title:'Premium Discovery',markets:'Japan, Korea',strategy:"Position Hershey's exclusives as 'must-try imports'. Partner with convenience store ASMR creators and food discovery accounts.",icon:'✨'},
+  {title:'Daily Indulgence',markets:'Singapore, Malaysia',strategy:"Push UHT Milk + protein positioning. Collaborate with fitness and wellness creators for 'post-workout treat' content.",icon:'☀️'},
+  {title:'Gifting & Bulk',markets:'Taiwan, Philippines',strategy:"Lean into Costco pasabuy culture. Create gift-worthy packaging content and seasonal bundle features.",icon:'🎁'},
+  {title:'Aspirational American',markets:'India',strategy:"Leverage 'desi in America' creators and Chocolate World tourism content. Cadbury comparison = organic engagement trigger.",icon:'🇺🇸'},
+].map(s=>`<div class="strat-card"><div class="strat-icon">${s.icon}</div><div class="strat-title">${s.title}</div><div class="strat-markets">${s.markets}</div><div class="strat-body">${s.strategy}</div></div>`).join('')}
+</div></div>
+`;
+
+// WAVES
+const typeColor=t=>({Recipe:C.green,Celebrity:C.purple,Satisfying:C.pink,Mukbang:C.blue,Art:C.orange,Official:C.gold})[t]||C.accent;
+const phaseColor=p=>({Peak:C.gold,Rising:C.green,Sustained:C.blue,Emerging:C.purple,Seasonal:C.orange})[p]||C.accent;
+
+document.getElementById('tab-waves').innerHTML=`
+<div class="wave-hero" style="background:linear-gradient(135deg,rgba(212,168,67,.08),${C.card});border-color:rgba(212,168,67,.2)">
+<div class="wave-title">🌊 The Dubai Chocolate Mega-Wave</div>
+<div class="wave-body">With <strong>525M+ combined views</strong>, Dubai chocolate is the single largest trend in food content history. Hershey's has already entered with a Dubai-inspired bar (3.2M views) but there's massive runway left — especially in APAC where the trend is still building. Data period: Dec 2025 – Mar 2026.</div>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-bar" style="background:linear-gradient(90deg,${C.gold},transparent)"></div><div class="stat-label">Total Wave Reach</div><div class="stat-value">525M+</div><div class="stat-sub">Top 8 Dubai chocolate posts</div></div>
+  <div class="stat-card"><div class="stat-bar" style="background:linear-gradient(90deg,${C.pink},transparent)"></div><div class="stat-label">Top Single Post</div><div class="stat-value">142.6M</div><div class="stat-sub">Choc strawberries</div></div>
+  <div class="stat-card"><div class="stat-bar" style="background:linear-gradient(90deg,${C.purple},transparent)"></div><div class="stat-label">Celebrity Amplification</div><div class="stat-value">110.5M</div><div class="stat-sub">Billie Eilish's vegan recipe</div></div>
+</div></div>
+<div class="section" style="margin-top:24px"><h2 class="section-title"><span>🔥</span> Top Viral Dubai & Chocolate Posts (by Views)</h2>
+<div class="table-wrap">${dubaiWave.map((v,i)=>`<div class="table-row">
+<div class="rank-circle" style="background:linear-gradient(135deg,${C.gold},${C.caramel})">${i+1}</div>
+<div class="row-info"><div class="row-title">${v.content}</div><div class="row-sub">${v.creator}</div></div>
+${badge(v.type,typeColor(v.type))}
+<div class="row-stat"><div class="row-stat-val">${fmt(v.views)}</div><div class="row-stat-label">views</div></div>
+</div>`).join('')}</div></div>
+<div class="section"><h2 class="section-title"><span>📈</span> 8 Rideable Trends — Velocity & Phase</h2>
+${dessertTrends.map(t=>`<div class="trend-row"><div class="trend-info"><div class="trend-name"><span>${t.name}</span>${badge(t.phase,phaseColor(t.phase))}</div><div class="trend-desc">${t.desc}</div></div>
+<div class="trend-meter"><div class="trend-bar"><div class="trend-fill" style="width:${t.velocity}%"></div></div><div class="trend-pct">${t.velocity}% velocity</div></div></div>`).join('')}
+</div>
+`;
+
+// COMPETE
+document.getElementById('tab-compete').innerHTML=`
+<div class="section" style="margin-top:0"><h2 class="section-title"><span>🏆</span> Winning Patterns from Competitors</h2>
+${competitorPatterns.map(p=>`<div class="compete-card"><div class="compete-stripe" style="background:${p.color}"></div><div class="compete-inner">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span class="compete-name" style="color:${p.color}">${p.name}</span>${badge(p.brand,p.color)}</div>
+<div class="compete-body">${p.example}</div><div class="compete-impact" style="color:${C.text}">Impact: ${p.impact}</div>
+</div></div>`).join('')}
+</div>
+<div class="section"><h2 class="section-title"><span>⚔️</span> Competitor Content Comparison</h2>
+<div class="compare-grid">
+${[
+  {brand:'Cadbury UK',focus:'Athlete Partnerships + Recipes',topPost:'12.8K views',strength:'Utility content + cultural moments',weakness:'Limited APAC-specific content',color:C.purple},
+  {brand:'Ghirardelli',focus:"Valentine's + Scarcity Drops",topPost:'28.5K views',strength:'Exclusivity + sold-out mechanics',weakness:'Narrow seasonal window',color:C.pink},
+  {brand:"Hershey's",focus:'Olympics + Brand Values',topPost:'52K views',strength:'Athlete access + emotional messaging',weakness:'Low utility content, no APAC local strategy',color:C.gold},
+].map(b=>`<div class="compare-card"><div class="compare-brand" style="color:${b.color}">${b.brand}</div><div class="compare-focus">${b.focus}</div>
+<div class="compare-pro"><span style="color:${C.green}">+</span> <span style="color:${C.muted}">${b.strength}</span></div>
+<div class="compare-con"><span style="color:${C.red}">−</span> <span style="color:${C.muted}">${b.weakness}</span></div>
+<div class="compare-top" style="color:${C.text}">Top: ${b.topPost}</div></div>`).join('')}
+</div></div>
+<div class="section"><h2 class="section-title"><span>📊</span> Hashtag Intelligence</h2>
+<div class="hashtag-grid">
+${[
+  {tag:'#hersheys',posts:'1.08M',tier:'Core'},
+  {tag:'#chocolate',posts:'127.5M',tier:'Broad'},
+  {tag:'#dubaichocolate',posts:'Rising',tier:'Trend'},
+  {tag:'#chocolateindia',posts:'3.6K',tier:'Niche'},
+  {tag:'#hersheyschocolate',posts:'108.7K',tier:'Brand'},
+  {tag:'#desserttok',posts:'Growing',tier:'Community'},
+].map(h=>`<div class="hashtag-card"><div class="hashtag-tag">${h.tag}</div><div class="hashtag-posts">${h.posts}</div>${badge(h.tier,C.gold)}</div>`).join('')}
+</div></div>
+`;
+
+// PLAYBOOK
+document.getElementById('tab-playbook').innerHTML=`
+<div class="section" style="margin-top:0"><h2 class="section-title"><span>🎣</span> 6 Ready-to-Use Hooks (APAC + Trend-Riding)</h2>
+<div class="hook-grid">
+${hookIdeas.map((h,i)=>`<div class="hook-card"><div style="display:flex;justify-content:space-between"><span class="hook-num">${String(i+1).padStart(2,'0')}</span><span class="hook-chars">${h.chars} chars</span></div>
+<div class="hook-text">"${h.hook}"</div>${badge(h.pattern,C.accent)}</div>`).join('')}
+</div></div>
+<div class="section"><h2 class="section-title"><span>🚀</span> Next 30 Days — Recommended Actions</h2>
+${[
+  {week:'Week 1–2',action:"Launch Dubai x Hershey's Recipe Series",detail:"Create 3 short-form videos: 'Making Dubai Chocolate with Hershey's Kisses', 'Hershey's Dubai Bar vs Homemade', 'Can you make Dubai Chocolate for under $5 with Hershey's?' This taps into the 525M-view wave while positioning Hershey's as the accessible entry point.",priority:'Critical',color:C.red},
+  {week:'Week 2–3',action:'APAC Creator Outreach Sprint',detail:'Reach out to @rogerkakimakan (Malaysia, 100K), @ntheresheeats (Japan/Melbourne, 61K), @usajalandhar (India, 1.8M), and @chenzhencostcopasabuy (Taiwan, 8.5K). These creators already feature Hershey\'s organically — a paid partnership would amplify existing goodwill.',priority:'High',color:C.orange},
+  {week:'Week 3–4',action:'Utility Content Pivot',detail:"Create 3 recipe reels featuring Hershey's as the hero ingredient: a no-bake cheesecake (riding the 978K-view trend), a protein smoothie bowl with Hershey's Protein Milk (Singapore positioning), and a chocolate mochi cookie (tapping into Japan's mochi crossover trend).",priority:'High',color:C.gold},
+  {week:'Ongoing',action:'Ramadan + Regional Calendar Content',detail:'With Ramadan approaching, create halal-verified content (builds on the 528K-view halal scanning video). Plan for regional festivals: Diwali (India gifting), Chinese New Year (Taiwan/SG), Eid (Malaysia/Indonesia).',priority:'Strategic',color:C.purple},
+].map(a=>`<div class="action-card"><div class="action-stripe" style="background:${a.color}"></div><div class="action-inner">
+<div class="action-header"><span class="action-week" style="color:${a.color};background:${a.color}15">${a.week}</span><span class="action-title">${a.action}</span>${badge(a.priority,a.color)}</div>
+<div class="action-body">${a.detail}</div></div></div>`).join('')}
+</div>
+<div class="footer-note">Report generated from <strong>60+ live social data points</strong> collected via AI Studio Insights on March 8, 2026. Period analyzed: <strong>Last 3 months (December 2025 – March 2026)</strong>. Sources: TikTok (3 scrapes: Hershey's APAC, broader market trends, Dubai/dessert wave) + Instagram (hashtag intelligence) + competitor IG research data.</div>
+`;
+</script>
+</body>
+</html>
